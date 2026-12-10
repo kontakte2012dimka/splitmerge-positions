@@ -9,6 +9,10 @@
 - `balancesOf` and `ownersOf` are read-only batch helpers and do not write storage.
 - The default caps keep loops small enough for ordinary block gas limits.
 
+## Duplicate ids
+
+Passing the same id twice to `merge` fails on the second pass. The first burn deletes the owner, so `_requireOwner` reverts with `UnknownPosition`. This avoids accidental double counting in integrations that assemble id lists from DNS-record-style position groups.
+
 ## Event log
 
 `PositionBurned` is emitted before ownership is deleted, preserving the previous owner and balance in the log. Indexers can pair burn events with mint events by id and owner.
